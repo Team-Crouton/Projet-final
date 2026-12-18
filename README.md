@@ -102,6 +102,22 @@ Bonus : le nom du conteneur peut être passé en argument (`./scripts/stats.sh a
 Le workflow `.github/workflows/docker.yml` construit l'image à chaque pull request.
 Le check `build` est obligatoire dans le ruleset de `main` : une PR qui casse le `Dockerfile` ne peut pas être fusionnée.
 
+## Commandes utiles
+
+```bash
+docker ps                 # conteneurs en cours d'exécution
+docker logs site          # journal Apache du conteneur site
+docker images             # images présentes sur le serveur
+docker exec -it site bash # ouvrir un shell dans le conteneur
+```
+
+## Dépannage
+
+- `cannot execute: required file not found` : le script a des fins de ligne CRLF (Windows).
+  Le fichier `.gitattributes` force LF ; sinon, dans VS Code, passer en `LF` en bas à droite et recommiter.
+- `port is already allocated` : un autre conteneur utilise le port 8081 (`docker ps`, puis `docker rm -f <nom>`).
+- `Cannot connect to the Docker daemon` : Docker n'est pas lancé (`sudo service docker start`).
+
 ## Captures
 
 `./scripts/deploy.sh` qui réussit :
