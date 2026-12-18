@@ -116,6 +116,17 @@ Le check `build` est obligatoire dans le ruleset de `main` : une PR qui casse le
 
 ![curl](captures/curl.png)
 
+## Démonstration (soutenance)
+
+```bash
+git clone https://github.com/Team-Crouton/Projet-final.git projet-final
+cd projet-final
+ls -l scripts/
+./scripts/deploy.sh
+curl http://crouton.test:8081
+./scripts/stats.sh
+```
+
 ## Qui a fait quoi
 
 | Membre (GitHub) | Issue | Livrable |
