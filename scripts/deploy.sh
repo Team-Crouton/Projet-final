@@ -27,8 +27,8 @@ docker rm -f "$CONTENEUR" 2>/dev/null || true
 docker run -d --name "$CONTENEUR" -p "$PORT":80 "$IMAGE"
 
 # Vérifie que le site répond : -s silencieux, -f échoue si erreur HTTP, -o jette la page,
-# --retry réessaie 5 fois (1 s d'écart) le temps qu'Apache démarre
-if curl -sf -o /dev/null --retry 5 --retry-delay 1 --retry-connrefused "http://localhost:$PORT"; then
+# --retry réessaie 10 fois (1 s d'écart) sur toute erreur, le temps qu'Apache démarre
+if curl -sf -o /dev/null --retry 10 --retry-delay 1 --retry-all-errors "http://localhost:$PORT"; then
     # Le site répond : on l'annonce
     echo "Déploiement réussi : http://localhost:$PORT"
 else
