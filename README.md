@@ -1,4 +1,4 @@
-# Projet-final
+# Projet final : déployer un site avec GitHub, Linux et Docker
 
 Projet final du module Linux & environnement de développement IA (Team Crouton).
 
