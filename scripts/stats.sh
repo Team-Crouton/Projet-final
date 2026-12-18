@@ -33,3 +33,14 @@ ERREURS_404=$(printf '%s\n' "$LOGS" | cut -d' ' -f9 | grep -c '^404$')
 echo "Requêtes : $REQUETES"
 # Affiche le nombre d'erreurs 404
 echo "Erreurs 404 : $ERREURS_404"
+
+# IP la plus active : champ 1, compté par uniq -c, trié du plus grand au plus petit, on garde le premier
+# (tr -s ' ' réduit les espaces de uniq -c, puis cut -f3 garde la valeur sans le compteur)
+IP_ACTIVE=$(printf '%s\n' "$LOGS" | cut -d' ' -f1 | sort | uniq -c | sort -rn | head -n 1 | tr -s ' ' | cut -d' ' -f3)
+# Page la plus demandée : même principe sur le champ 7 (le chemin demandé)
+PAGE_TOP=$(printf '%s\n' "$LOGS" | cut -d' ' -f7 | sort | uniq -c | sort -rn | head -n 1 | tr -s ' ' | cut -d' ' -f3)
+
+# Affiche l'IP la plus active
+echo "IP la plus active : $IP_ACTIVE"
+# Affiche la page la plus demandée
+echo "Page la plus demandée : $PAGE_TOP"
