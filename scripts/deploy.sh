@@ -25,3 +25,15 @@ docker build -t "$IMAGE" .
 docker rm -f "$CONTENEUR" 2>/dev/null || true
 # Lance le nouveau conteneur en arrière-plan, port 8081 de la machine -> port 80 du conteneur
 docker run -d --name "$CONTENEUR" -p "$PORT":80 "$IMAGE"
+
+# Vérifie que le site répond : -s silencieux, -f échoue si erreur HTTP, -o jette la page,
+# --retry réessaie 5 fois (1 s d'écart) le temps qu'Apache démarre
+if curl -sf -o /dev/null --retry 5 --retry-delay 1 --retry-connrefused "http://localhost:$PORT"; then
+    # Le site répond : on l'annonce
+    echo "Déploiement réussi : http://localhost:$PORT"
+else
+    # Le site ne répond pas : message d'échec sur la sortie d'erreur
+    echo "Échec du déploiement : le site ne répond pas sur le port $PORT" >&2
+    # Code de sortie 1 pour signaler l'échec
+    exit 1
+fi
