@@ -57,3 +57,63 @@ curl http://crouton.test:8081
 ```
 
 Le premier `docker build` télécharge l'image `php:8.4-apache` : il prend quelques minutes.
+
+## Les scripts
+
+### `scripts/deploy.sh` : mise à jour en une commande
+
+1. se place à la racine du dépôt (d'où qu'il soit lancé) et fait `git pull` ;
+2. reconstruit l'image `projet-final` et remplace le conteneur `site` sur le port 8081 ;
+3. vérifie avec `curl` que le site répond : affiche « Déploiement réussi », sinon un message d'échec et `exit 1`.
+
+Bonus, une commande `deployer` utilisable depuis n'importe quel dossier :
+
+```bash
+echo "alias deployer='~/serveur/projet-final/scripts/deploy.sh'" >> ~/.bashrc
+source ~/.bashrc
+deployer
+```
+
+### `scripts/stats.sh` : fréquentation du site
+
+Lit le journal Apache du conteneur (`docker logs site 2>/dev/null`) et affiche, avec des pipes
+(`grep`, `cut`, `sort`, `uniq -c`, `sort -rn`, `head`) :
+
+```
+Requêtes : 7
+Erreurs 404 : 2
+IP la plus active : 172.17.0.1
+Page la plus demandée : /
+```
+
+S'arrête avec un message clair et `exit 1` si le conteneur n'existe pas ou n'a reçu aucune visite.
+Bonus : le nom du conteneur peut être passé en argument (`./scripts/stats.sh autre-conteneur`), `site` par défaut.
+
+## Intégration continue
+
+Le workflow `.github/workflows/docker.yml` construit l'image à chaque pull request.
+Le check `build` est obligatoire dans le ruleset de `main` : une PR qui casse le `Dockerfile` ne peut pas être fusionnée.
+
+## Captures
+
+`./scripts/deploy.sh` qui réussit :
+
+![deploy.sh](captures/deploy.png)
+
+`./scripts/stats.sh` :
+
+![stats.sh](captures/stats.png)
+
+`curl http://crouton.test:8081` :
+
+![curl](captures/curl.png)
+
+## Qui a fait quoi
+
+| Membre (GitHub) | Issue | Livrable |
+|---|---|---|
+| @marcdylan2911-star | #1 Générer le site | `site/` |
+| @snyska | #2 Écrire le Dockerfile | `Dockerfile`, `.dockerignore`, workflow |
+| @adamkaraouni14-wq | #3 Écrire le script de déploiement | `scripts/deploy.sh` |
+| @Adam7555 | #4 Écrire le script de statistiques | `scripts/stats.sh` |
+| @marcdylan2911-star | #5 Rédiger le README | `README.md` |
