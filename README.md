@@ -94,6 +94,15 @@ Bonus : le nom du conteneur peut être passé en argument (`./scripts/stats.sh a
 Le workflow `.github/workflows/docker.yml` construit l'image à chaque pull request.
 Le check `build` est obligatoire dans le ruleset de `main` : une PR qui casse le `Dockerfile` ne peut pas être fusionnée.
 
+## Commandes utiles
+
+```bash
+docker ps                 # conteneurs en cours d'exécution
+docker logs site          # journal Apache du conteneur site
+docker images             # images présentes sur le serveur
+docker exec -it site bash # ouvrir un shell dans le conteneur
+```
+
 ## Dépannage
 
 - `cannot execute: required file not found` : le script a des fins de ligne CRLF (Windows).
