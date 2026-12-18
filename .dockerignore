@@ -1,0 +1,9 @@
+# Fichiers exclus du contexte envoyé à Docker lors du build
+.git
+.github
+.gitattributes
+.dockerignore
+Dockerfile
+README.md
+scripts/
+captures/
