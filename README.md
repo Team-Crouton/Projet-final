@@ -6,6 +6,14 @@ Un site web statique (dossier `site/`) livré dans une image Docker basée sur `
 déployé sur un serveur Linux (Ubuntu dans WSL ou Multipass) avec deux scripts bash :
 `scripts/deploy.sh` pour le mettre à jour et `scripts/stats.sh` pour analyser sa fréquentation.
 
+## Sommaire
+
+- [Structure du dépôt](#structure-du-dépôt)
+- [Installation sur un serveur neuf](#installation-sur-un-serveur-neuf)
+- [Les scripts](#les-scripts)
+- [Captures](#captures)
+- [Qui a fait quoi](#qui-a-fait-quoi)
+
 ## Structure du dépôt
 
 ```
