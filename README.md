@@ -130,7 +130,7 @@ docker exec -it site bash # ouvrir un shell dans le conteneur
 
 `curl http://crouton.test:8081` :
 
-![curl](captures/curl.png)
+![curl](captures/curl.webp)
 
 ## Démonstration (soutenance)
 
