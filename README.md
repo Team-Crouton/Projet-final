@@ -1,10 +1,18 @@
-# Projet final : déployer un site avec GitHub, Linux et Docker
+# Projet final : Team Crouton
 
 Projet final du module Linux & environnement de développement IA (Team Crouton).
 
 Un site web statique (dossier `site/`) livré dans une image Docker basée sur `php:8.4-apache`,
 déployé sur un serveur Linux (Ubuntu dans WSL ou Multipass) avec deux scripts bash :
 `scripts/deploy.sh` pour le mettre à jour et `scripts/stats.sh` pour analyser sa fréquentation.
+
+## Sommaire
+
+- [Structure du dépôt](#structure-du-dépôt)
+- [Installation sur un serveur neuf](#installation-sur-un-serveur-neuf)
+- [Les scripts](#les-scripts)
+- [Captures](#captures)
+- [Qui a fait quoi](#qui-a-fait-quoi)
 
 ## Structure du dépôt
 
@@ -123,6 +131,17 @@ docker exec -it site bash # ouvrir un shell dans le conteneur
 `curl http://crouton.test:8081` :
 
 ![curl](captures/curl.png)
+
+## Démonstration (soutenance)
+
+```bash
+git clone https://github.com/Team-Crouton/Projet-final.git projet-final
+cd projet-final
+ls -l scripts/
+./scripts/deploy.sh
+curl http://crouton.test:8081
+./scripts/stats.sh
+```
 
 ## Qui a fait quoi
 
