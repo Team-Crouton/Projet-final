@@ -24,3 +24,36 @@ projet-final/
     ├── style.css
     └── images/
 ```
+
+## Installation sur un serveur neuf
+
+Prérequis : Ubuntu (WSL ou Multipass) avec `git`, `curl` et Docker installés et lancés.
+
+### 1. Cloner le dépôt
+
+```bash
+mkdir -p ~/serveur
+cd ~/serveur
+git clone https://github.com/Team-Crouton/Projet-final.git projet-final
+cd projet-final
+ls -l scripts/        # les deux scripts doivent afficher -rwxr-xr-x
+```
+
+Les droits d'exécution sont enregistrés dans Git (`git update-index --chmod=+x scripts/*.sh`) :
+aucun `chmod` n'est nécessaire après le clone.
+
+### 2. Domaine local
+
+```bash
+echo "127.0.0.1 crouton.test" | sudo tee -a /etc/hosts
+```
+
+### 3. Premier déploiement
+
+```bash
+docker rm -f site     # libère le port 8081 si un ancien conteneur "site" existe (TP 3)
+./scripts/deploy.sh
+curl http://crouton.test:8081
+```
+
+Le premier `docker build` télécharge l'image `php:8.4-apache` : il prend quelques minutes.
