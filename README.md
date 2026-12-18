@@ -1,4 +1,4 @@
-# Projet-final
+# Projet final : Team Crouton
 
 Projet final du module Linux & environnement de développement IA (Team Crouton).
 
