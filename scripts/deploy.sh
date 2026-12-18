@@ -18,3 +18,10 @@ cd "$(dirname "$(readlink -f "$0")")/.."
 echo "Dossier du dépôt : $(pwd)"
 # Récupère les dernières modifications de la branche courante depuis GitHub
 git pull
+
+# Reconstruit l'image à partir du Dockerfile à la racine du dépôt
+docker build -t "$IMAGE" .
+# Supprime l'ancien conteneur s'il existe (|| true : pas d'erreur s'il n'existe pas encore)
+docker rm -f "$CONTENEUR" 2>/dev/null || true
+# Lance le nouveau conteneur en arrière-plan, port 8081 de la machine -> port 80 du conteneur
+docker run -d --name "$CONTENEUR" -p "$PORT":80 "$IMAGE"
