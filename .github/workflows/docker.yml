@@ -1,0 +1,12 @@
+# Vérifie à chaque pull request que l'image Docker se construit
+name: docker
+on:
+  pull_request:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # Récupère le code de la pull request
+      - uses: actions/checkout@v4
+      # Construit l'image : le check échoue si le Dockerfile est cassé
+      - run: docker build -t projet-final .
