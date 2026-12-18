@@ -23,3 +23,13 @@ if [ -z "$LOGS" ]; then
     # Arrêt avec un code d'échec
     exit 1
 fi
+
+# Nombre de requêtes : une ligne du journal = une requête
+REQUETES=$(printf '%s\n' "$LOGS" | wc -l)
+# Erreurs 404 : le champ 9 (séparateur espace) est le code de réponse
+ERREURS_404=$(printf '%s\n' "$LOGS" | cut -d' ' -f9 | grep -c '^404$')
+
+# Affiche le nombre de requêtes
+echo "Requêtes : $REQUETES"
+# Affiche le nombre d'erreurs 404
+echo "Erreurs 404 : $ERREURS_404"
