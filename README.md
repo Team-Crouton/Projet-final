@@ -122,7 +122,7 @@ docker exec -it site bash # ouvrir un shell dans le conteneur
 
 `./scripts/deploy.sh` qui réussit :
 
-![deploy.sh](captures/deploy.png)
+![deploy.sh](captures/deploy.webp)
 
 `./scripts/stats.sh` :
 
